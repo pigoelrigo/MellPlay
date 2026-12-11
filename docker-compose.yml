@@ -1,0 +1,24 @@
+services:
+  mellplay-mysql:
+    image: mysql:8.4
+    container_name: mellplay-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: mellplay_root
+      MYSQL_DATABASE: mellplay_db
+      MYSQL_USER: mellplay_user
+      MYSQL_PASSWORD: mellplay_pass
+      TZ: America/Santiago
+    ports:
+      - "3307:3306"
+    volumes:
+      - mellplay_mysql_data:/var/lib/mysql
+      - ./sql:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-pmellplay_root"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  mellplay_mysql_data:
